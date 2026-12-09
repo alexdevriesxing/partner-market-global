@@ -455,8 +455,7 @@ export function getMatchingOpportunities(typeKey: string): Opportunity[] {
   if (tk === "franchise") {
     return opportunities.filter(o => 
       o.type.toLowerCase().includes("franchise") ||
-      o.sector.toLowerCase().includes("restaurant") ||
-      o.sector.toLowerCase().includes("food & beverage")
+      o.sector.toLowerCase().includes("restaurant")
     );
   }
   if (tk === "master-franchise") {

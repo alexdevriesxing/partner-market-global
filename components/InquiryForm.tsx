@@ -88,6 +88,7 @@ function InquiryFormClient({
   const isNipponCareer = oppSlug === "nippon-career-ultra-thin-meat-slicing";
   const isEiwa = oppSlug === "eiwa-japanese-food-ingredients-global-distribution";
   const isKadoya = oppSlug === "kadoya-tai-to-kome-japanese-restaurant-franchise";
+  const isNittouRelay = oppSlug === "japanese-drink-powders-nittou-relay-distribution-oem";
 
   const opportunity = opportunities.find(o => o.slug === oppSlug);
   const originCountry = opportunity?.originCountry || "";
@@ -214,6 +215,29 @@ function InquiryFormClient({
     companyBackground: "",
     message: ""
   });
+
+  const [nittouRelayFields, setNittouRelayFields] = useState({
+    targetTerritories: "",
+    partnershipType: "",
+    productsOfInterest: [] as string[],
+    estimatedAnnualVolume: "",
+    intendedPositioning: "",
+    privateLabelRequirements: "",
+    launchTimeframe: "",
+    requestPresentation: false
+  });
+
+  const toggleNittouProduct = (label: string) => {
+    setNittouRelayFields((prev) => {
+      const exists = prev.productsOfInterest.includes(label);
+      return {
+        ...prev,
+        productsOfInterest: exists
+          ? prev.productsOfInterest.filter((p) => p !== label)
+          : [...prev.productsOfInterest, label]
+      };
+    });
+  };
 
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -396,6 +420,21 @@ function InquiryFormClient({
       }
     }
 
+    if (isNittouRelay) {
+      leadScore += 25;
+      if (nittouRelayFields.productsOfInterest.length > 0) {
+        leadScore += 15;
+        prioritySignals.push(`Nittou Relay Products (${nittouRelayFields.productsOfInterest.length} selected)`);
+      }
+      if (nittouRelayFields.targetTerritories) {
+        leadScore += 10;
+        prioritySignals.push(`Territories: ${nittouRelayFields.targetTerritories}`);
+      }
+      if (nittouRelayFields.requestPresentation) {
+        prioritySignals.push("Requested Manufacturer Presentation");
+      }
+    }
+
     if (isKadoya) {
       leadScore += 25;
       if (["Master Franchise (Country / Region)", "Multi-Unit Franchise", "Flagship Franchise Store"].includes(kadoyaFields.partnershipType)) {
@@ -515,6 +554,7 @@ function InquiryFormClient({
       nipponCareerDetails: isNipponCareer ? nipponCareerFields : undefined,
       eiwaDetails: isEiwa ? eiwaFields : undefined,
       kadoyaDetails: isKadoya ? kadoyaFields : undefined,
+      nittouRelayDetails: isNittouRelay ? nittouRelayFields : undefined,
       utmData: utms,
       referrer
     };
@@ -555,6 +595,20 @@ function InquiryFormClient({
         setFormData((prev) => ({ ...prev, name: `${sonicFields.firstName} ${sonicFields.lastName}`.trim() }));
       }
       setSubmitted(true);
+      if (typeof window !== "undefined") {
+        const w = window as unknown as { gtag?: (...args: unknown[]) => void; dataLayer?: Record<string, unknown>[] };
+        const evtParams = {
+          opportunity_id: isNittouRelay ? "nittou-relay-japanese-drink-powders" : (opportunity?.id || oppSlug || "general"),
+          campaign_priority: isNittouRelay ? "High" : "Standard"
+        };
+        if (typeof w.gtag === "function") {
+          w.gtag("event", "commercial_inquiry_submit", evtParams);
+          w.gtag("event", "commercial_inquiry_success", evtParams);
+        } else if (Array.isArray(w.dataLayer)) {
+          w.dataLayer.push({ event: "commercial_inquiry_submit", ...evtParams });
+          w.dataLayer.push({ event: "commercial_inquiry_success", ...evtParams });
+        }
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err: any) {
       console.error("Inquiry submission error:", err);
@@ -572,9 +626,20 @@ function InquiryFormClient({
         <div style={{ display: "inline-block", background: "#f1f5f9", padding: "6px 16px", borderRadius: "20px", fontSize: "0.9rem", fontWeight: "600", color: "#334155", marginBottom: "20px" }}>
           Reference: <span style={{ fontFamily: "monospace", color: "#0f766e" }}>{referenceId}</span>
         </div>
-        <p style={{ fontSize: "1.05rem", color: "#475569", lineHeight: "1.6", maxWidth: "560px", margin: "0 auto 24px" }}>
-          Thank you, <strong>{isSonic ? `${sonicFields.firstName} ${sonicFields.lastName}` : formData.name}</strong>. Your commercial inquiry has been registered server-side and routed to Partner Market Global (<strong>info@partnermarketglobal.com</strong>) and the opportunity principal.
-        </p>
+        {isNittouRelay ? (
+          <>
+            <p style={{ fontSize: "1.05rem", color: "#1c1917", lineHeight: "1.65", maxWidth: "580px", margin: "0 auto 14px", fontWeight: 600 }}>
+              Thank you for your interest in Nittou Relay&apos;s Japanese beverage portfolio.
+            </p>
+            <p style={{ fontSize: "0.95rem", color: "#44403c", lineHeight: "1.65", maxWidth: "580px", margin: "0 auto 24px" }}>
+              Your commercial inquiry has been received by Partner Market Global. Our team will review your business profile and partnership requirements to assess the potential fit and facilitate the appropriate next steps.
+            </p>
+          </>
+        ) : (
+          <p style={{ fontSize: "1.05rem", color: "#475569", lineHeight: "1.6", maxWidth: "560px", margin: "0 auto 24px" }}>
+            Thank you, <strong>{isSonic ? `${sonicFields.firstName} ${sonicFields.lastName}` : formData.name}</strong>. Your commercial inquiry has been registered server-side and routed to Partner Market Global (<strong>info@partnermarketglobal.com</strong>) and the opportunity principal.
+          </p>
+        )}
         {oppTitle && (
           <div className="success-opp-box" style={{ background: "#f8fafc", padding: "16px 20px", borderRadius: "8px", border: "1px solid #e2e8f0", textAlign: "left", margin: "0 auto 24px", maxWidth: "560px" }}>
             <span style={{ fontSize: "0.85rem", color: "#64748b", display: "block", textTransform: "uppercase", letterSpacing: "0.05em", fontWeight: "600" }}>Opportunity</span>
@@ -582,9 +647,11 @@ function InquiryFormClient({
             {source && <span className="source-tag" style={{ display: "inline-block", marginLeft: "10px", fontSize: "0.75rem", background: "#e0f2fe", color: "#0369a1", padding: "2px 8px", borderRadius: "4px" }}>{source}</span>}
           </div>
         )}
-        <p style={{ fontSize: "0.9rem", color: "#64748b", borderTop: "1px solid #e2e8f0", paddingTop: "18px", maxWidth: "560px", margin: "0 auto" }}>
-          Our team is reviewing your profile and qualifications. A representative will contact you at <strong>{formData.email}</strong> within 1–2 business days.
-        </p>
+        {!isNittouRelay && (
+          <p style={{ fontSize: "0.9rem", color: "#64748b", borderTop: "1px solid #e2e8f0", paddingTop: "18px", maxWidth: "560px", margin: "0 auto" }}>
+            Our team is reviewing your profile and qualifications. A representative will contact you at <strong>{formData.email}</strong> within 1–2 business days.
+          </p>
+        )}
       </div>
     );
   }
@@ -592,8 +659,8 @@ function InquiryFormClient({
   return (
     <form className="inquiry-form" id="inquiry" onSubmit={handleSubmit}>
       <div className="section-heading small">
-        <h2>{title}</h2>
-        <p>{subtitle}</p>
+        <h2>{isNittouRelay ? "Become a Commercial Partner for Nittou Relay" : title}</h2>
+        <p>{isNittouRelay ? "Whether you represent an established importer, a supermarket purchasing organization, a café chain, a hospitality group or a private-label beverage developer, Partner Market Global welcomes qualified inquiries regarding this opportunity. Tell us about your business, intended market and commercial requirements so that we can assess the potential fit and facilitate an appropriate introduction." : subtitle}</p>
       </div>
 
       {oppTitle && (
@@ -649,10 +716,10 @@ function InquiryFormClient({
           />
         </label>
         <label>
-          {phoneLabel}
+          {isNittouRelay ? "Telephone Number (Optional)" : phoneLabel}
           <input
             name="phone"
-            required
+            required={!isNittouRelay}
             placeholder={phonePlaceholder}
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -702,7 +769,20 @@ function InquiryFormClient({
                 onChange={(e) => setFormData({ ...formData, partnerType: e.target.value })}
               >
                 <option value="">{partnerTypeDefault}</option>
-                {isTsubame ? (
+                {isNittouRelay ? (
+                  <>
+                    <option value="Import and distribution">Import and distribution</option>
+                    <option value="Supermarket and retail purchasing">Supermarket and retail purchasing</option>
+                    <option value="Wholesale">Wholesale</option>
+                    <option value="Café chain supply">Café chain supply</option>
+                    <option value="Restaurant and hospitality supply">Restaurant and hospitality supply</option>
+                    <option value="Foodservice distribution">Foodservice distribution</option>
+                    <option value="Private-label manufacturing">Private-label manufacturing</option>
+                    <option value="OEM development">OEM development</option>
+                    <option value="Ingredient sourcing">Ingredient sourcing</option>
+                    <option value="Other commercial cooperation">Other commercial cooperation</option>
+                  </>
+                ) : isTsubame ? (
                   <>
                     <option value="Distributor">Distributor</option>
                     <option value="Importer">Importer</option>
@@ -1469,6 +1549,171 @@ function InquiryFormClient({
                 placeholder="e.g. 500 kg daily, 5 metric tons weekly, or multi-facility rollout"
                 style={{ width: "100%", marginTop: "6px" }}
               />
+            </label>
+          </div>
+        )}
+
+        {isNittouRelay && (
+          <div
+            className="custom-qualifying-fields span-2"
+            style={{
+              gridColumn: "span 2",
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "16px",
+              marginTop: "16px",
+              borderTop: "2px solid #4a6741",
+              paddingTop: "20px"
+            }}
+          >
+            <div
+              className="span-2"
+              style={{
+                gridColumn: "span 2",
+                background: "#faf7f2",
+                border: "1px solid #dfd4c3",
+                borderLeft: "4px solid #c73e2c",
+                padding: "16px 20px",
+                borderRadius: "8px",
+                color: "#1c1917"
+              }}
+            >
+              <h3 style={{ margin: "0 0 4px 0", fontSize: "1.05rem", color: "#4a6741" }}>
+                Nittou Relay Japanese Drink Powder Series — Commercial Qualification
+              </h3>
+              <p style={{ margin: 0, fontSize: "0.88rem", color: "#57534e" }}>
+                Select your target territories, product interests and commercial positioning below. Introduced by Japan Industrial Promotion Inc. (JIP Japan).
+              </p>
+            </div>
+
+            <label>
+              Target Distribution Territories *
+              <input
+                type="text"
+                required
+                value={nittouRelayFields.targetTerritories}
+                onChange={(e) => setNittouRelayFields({ ...nittouRelayFields, targetTerritories: e.target.value })}
+                placeholder="e.g. Netherlands & Germany, UK, UAE, Singapore"
+                style={{ width: "100%", marginTop: "6px" }}
+              />
+            </label>
+
+            <label>
+              Expected Commercial Launch Timeframe *
+              <select
+                required
+                value={nittouRelayFields.launchTimeframe}
+                onChange={(e) => setNittouRelayFields({ ...nittouRelayFields, launchTimeframe: e.target.value })}
+                style={{ width: "100%", marginTop: "6px" }}
+              >
+                <option value="">Select timeframe</option>
+                <option value="Immediate (1–3 months)">Immediate (1–3 months)</option>
+                <option value="Short-term (3–6 months)">Short-term (3–6 months)</option>
+                <option value="Medium-term (6–12 months)">Medium-term (6–12 months)</option>
+                <option value="Exploratory / Planning">Exploratory / Planning</option>
+              </select>
+            </label>
+
+            <div className="span-2" style={{ gridColumn: "span 2" }}>
+              <div style={{ fontWeight: 600, marginBottom: "8px", fontSize: "0.92rem" }}>
+                Products of Interest (select all that apply)
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "8px" }}>
+                {[
+                  "Interested in exploring the full portfolio.",
+                  "Hojicha Latte (Private Label / OEM)",
+                  "Sakura Latte (Private Label / OEM)",
+                  "Ginger Latte (Private Label / OEM)",
+                  "Amazake",
+                  "Matcha Kuzuyu",
+                  "Kokuto Ginger Drink",
+                  "18-Grain Kuzuyu",
+                  "Kombu-cha — Japanese Kelp Tea",
+                  "Yuzu Lemon",
+                  "Drinkable Dorayaki Made with Milk",
+                  "Momiji Manju Latte",
+                  "Rooibos Tea for Water Bottles",
+                  "Barley Tea for Water Bottles"
+                ].map((prod) => (
+                  <label
+                    key={prod}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
+                      padding: "8px 10px",
+                      borderRadius: "8px",
+                      border: nittouRelayFields.productsOfInterest.includes(prod) ? "1.5px solid #4a6741" : "1px solid #dfd4c3",
+                      background: nittouRelayFields.productsOfInterest.includes(prod) ? "#eef4ec" : "#ffffff",
+                      fontSize: "0.84rem",
+                      cursor: "pointer"
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={nittouRelayFields.productsOfInterest.includes(prod)}
+                      onChange={() => toggleNittouProduct(prod)}
+                    />
+                    <span>{prod}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <label>
+              Intended Product Positioning *
+              <input
+                type="text"
+                required
+                value={nittouRelayFields.intendedPositioning}
+                onChange={(e) => setNittouRelayFields({ ...nittouRelayFields, intendedPositioning: e.target.value })}
+                placeholder="e.g. Specialty retail, café menu program, private-label line"
+                style={{ width: "100%", marginTop: "6px" }}
+              />
+            </label>
+
+            <label>
+              Estimated Annual Purchasing Volume (Optional)
+              <input
+                type="text"
+                value={nittouRelayFields.estimatedAnnualVolume}
+                onChange={(e) => setNittouRelayFields({ ...nittouRelayFields, estimatedAnnualVolume: e.target.value })}
+                placeholder="e.g. Pallet / container / SKU volume estimate"
+                style={{ width: "100%", marginTop: "6px" }}
+              />
+            </label>
+
+            <label className="span-2" style={{ gridColumn: "span 2" }}>
+              Private-Label / OEM Requirements (Optional)
+              <textarea
+                rows={2}
+                value={nittouRelayFields.privateLabelRequirements}
+                onChange={(e) => setNittouRelayFields({ ...nittouRelayFields, privateLabelRequirements: e.target.value })}
+                placeholder="Formulation, sachet/pouch format, packaging language or labeling needs"
+                style={{ width: "100%", marginTop: "6px" }}
+              />
+            </label>
+
+            <label
+              className="span-2"
+              style={{
+                gridColumn: "span 2",
+                display: "flex",
+                alignItems: "center",
+                gap: "10px",
+                padding: "10px 14px",
+                background: "#faf7f2",
+                border: "1px solid #dfd4c3",
+                borderRadius: "8px",
+                cursor: "pointer"
+              }}
+            >
+              <input
+                type="checkbox"
+                checked={nittouRelayFields.requestPresentation}
+                onChange={(e) => setNittouRelayFields({ ...nittouRelayFields, requestPresentation: e.target.checked })}
+              />
+              <span>Request gated access to the Nittou Relay Manufacturer Presentation (subject to qualification)</span>
             </label>
           </div>
         )}

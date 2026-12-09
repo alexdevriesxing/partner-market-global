@@ -4214,4 +4214,284 @@ h1, h2, h3 { text-wrap: balance; }
   margin-bottom: 8px;
 }
 
+/* ==========================================================================
+   Featured Nittou Relay Hero on Homepage (#1 Lead Japanese Café Opportunity)
+   ========================================================================== */
+.featured-hero-nittou {
+  position: relative;
+  background: linear-gradient(135deg, #faf7f2 0%, #f5efe6 55%, #f9f3eb 100%);
+  border-bottom: 3px solid #c73e2c;
+  box-shadow: 0 12px 32px rgba(41, 32, 22, 0.08);
+  overflow: hidden;
+  color: #1c1917;
+}
+
+.featured-hero-nittou::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(232, 180, 188, 0.22) 0%, rgba(74, 103, 65, 0.1) 45%, transparent 72%);
+  pointer-events: none;
+}
+
+.nittou-hero-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 38px;
+  align-items: center;
+  padding: 44px 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.nittou-hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nittou-top-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nittou-eyebrow {
+  font-size: 0.74rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: #6b4423;
+}
+
+.nittou-badge-vermilion {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: #c73e2c;
+  color: #ffffff;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.nittou-badge-origin {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  background: rgba(74, 103, 65, 0.12);
+  border: 1px solid rgba(74, 103, 65, 0.35);
+  color: #36522e;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.nittou-title {
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: #1c1917;
+  margin: 0;
+}
+
+.nittou-subheading {
+  font-size: 1.08rem;
+  line-height: 1.48;
+  color: #4a6741;
+  font-weight: 700;
+  margin: 0;
+}
+
+.nittou-intro-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: #44403c;
+}
+
+.nittou-intro-copy p {
+  margin: 0;
+}
+
+.nittou-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.nittou-highlight-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #e7dfd3;
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nittou-highlight-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nittou-highlight-detail {
+  font-size: 0.85rem;
+  color: #292524;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.nittou-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.nittou-chip {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid;
+}
+
+.nittou-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.btn-nittou-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 22px;
+  border-radius: 10px;
+  background: #4a6741;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(74, 103, 65, 0.28);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-nittou-primary:hover {
+  background: #3a5233;
+  transform: translateY(-1px);
+}
+
+.btn-nittou-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 22px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1c1917;
+  border: 1.5px solid #6b4423;
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-nittou-secondary:hover {
+  background: #6b4423;
+  color: #ffffff;
+}
+
+.nittou-tertiary-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.nittou-text-link {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #c73e2c;
+  text-decoration: none;
+}
+
+.nittou-text-link:hover {
+  text-decoration: underline;
+}
+
+.nittou-introducer-note {
+  font-size: 0.82rem;
+  color: #57534e;
+  margin: 2px 0 0 0;
+  padding-top: 8px;
+  border-top: 1px solid #e7dfd3;
+}
+
+.nittou-image-card {
+  display: block;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #dfd4c3;
+  box-shadow: 0 18px 40px rgba(41, 32, 22, 0.14);
+  background: #ffffff;
+  text-decoration: none;
+}
+
+.nittou-hero-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.nittou-image-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: #ffffff;
+  font-size: 0.78rem;
+  color: #57534e;
+  border-top: 1px solid #eee6da;
+}
+
+.nittou-image-caption strong {
+  color: #1c1917;
+}
+
+@media (max-width: 960px) {
+  .nittou-hero-inner {
+    grid-template-columns: 1fr;
+    padding: 32px 22px;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 580px) {
+  .nittou-highlights-grid {
+    grid-template-columns: 1fr;
+  }
+  .btn-nittou-primary,
+  .btn-nittou-secondary {
+    width: 100%;
+  }
+}
+
 

@@ -4,7 +4,7 @@
 
 Canonical site: https://www.partnermarketglobal.com
 Official contact: info@partnermarketglobal.com
-Last updated: 2026-09-16
+Last updated: 2026-12-09
 Languages: English (en), Spanish (es), French (fr), German (de), Dutch (nl), Italian (it), Portuguese (pt), Chinese (zh), Japanese (ja), Korean (ko), Arabic (ar), Hindi (hi), Russian (ru) — all routes available under /{locale}/.
 
 ## What Partner Market Global Is
@@ -40,7 +40,17 @@ Commercial model: 100% commission-based. Commission scope, trigger, territory, a
 
 ## Active Featured Commercial Opportunities
 
-### 1. Eiwa Holdings Co., Ltd. / Eiwa Bussan Co., Ltd. — Premium Japanese Food Ingredients & Specialty Foods Global Distribution
+### 1. Nittou Food Industry Co., Ltd. (Nittou Relay / ニットーリレー) — Japanese Drink Powders Global Distribution, Foodservice & Private Label
+- **Opportunity ID**: `nittou-relay-japanese-drink-powders`
+- **Slug**: `japanese-drink-powders-nittou-relay-distribution-oem`
+- **URL**: https://www.partnermarketglobal.com/en/opportunities/japanese-drink-powders-nittou-relay-distribution-oem/
+- **Sector**: Food & Beverage / Japanese Powdered Beverages & Tea
+- **Category**: Export / Import / Distribution / Private Label / OEM / Foodservice Supply / Wholesale
+- **Origin**: 9-30 Hagoromo-cho, Naka-ku, Hiroshima 730-0814, Japan (Founded April 1937, Incorporated December 1947; introduced by Japan Industrial Promotion Inc.)
+- **Target Markets**: North America, Europe, Middle East, Asia (all markets subject to regulatory feasibility, existing distribution arrangements and manufacturer approval)
+- **Key Details**: Hiroshima-based powdered-food manufacturer (legal name: 日東食品工業株式会社, aliases: Nittou Foods Industry Co., Ltd., Nitto Shokuhin Kogyo Co., Ltd., official site: https://nittou-relay.jp/) seeking international importers, distributors, retail buyers, foodservice operators and private-label/OEM partners for its Japanese Drink Powder Series. Four product groups: Group A Private-Label/OEM Café Beverages (Hojicha Latte, Sakura Latte, Ginger Latte — no manufacturer-branded NB stock available; buyer must purchase the full agreed minimum production lot); Group B Traditional Japanese Drinks (Amazake, Matcha Kuzuyu with Uji matcha, Kokuto Ginger Drink, 18-Grain Kuzuyu, Kombu-cha savory Japanese kelp tea distinct from fermented kombucha); Group C Fruit & Dessert Beverages (Yuzu Lemon, Drinkable Dorayaki Made with Milk, Momiji Manju Latte); Group D Complementary Cold-Water Tea Bags (Rooibos Tea, Barley Tea). Separate from the existing Awayuki Japanese finishing salt opportunity (`awayuki-japanese-finishing-salt-distribution-oem-partners`).
+
+### 2. Eiwa Holdings Co., Ltd. / Eiwa Bussan Co., Ltd. — Premium Japanese Food Ingredients & Specialty Foods Global Distribution
 - **Slug**: `eiwa-japanese-food-ingredients-global-distribution`
 - **URL**: https://www.partnermarketglobal.com/en/opportunities/eiwa-japanese-food-ingredients-global-distribution/
 - **Sector**: Food Flavorings & Additives / Japanese Specialty Ingredients / Frozen Food & Confectionery

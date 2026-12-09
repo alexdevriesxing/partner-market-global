@@ -112,6 +112,21 @@ export function OpportunityProfile({
         </p>
       </section>
 
+      {opportunity.slug === "awayuki-japanese-finishing-salt-distribution-oem-partners" && (
+        <section className="content-card" id="nittou-relay-beverages" style={{ marginTop: 24, borderLeft: "4px solid #4a6741", background: "#faf8f3" }} aria-labelledby="h-nittou-beverages">
+          <div style={{ fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#4a6741", marginBottom: 6 }}>
+            ALSO FROM NITTOU FOOD INDUSTRY (NITTOU RELAY)
+          </div>
+          <h2 id="h-nittou-beverages" style={{ marginTop: 0 }}>Discover Nittou Relay&apos;s Japanese Drink Powder Portfolio</h2>
+          <p style={{ lineHeight: 1.7 }}>
+            Alongside the Awayuki culinary finishing salt range, Hiroshima manufacturer Nittou Food Industry Co., Ltd. (Nittou Relay) is actively seeking international importers, distributors, foodservice operators and private-label/OEM partners for its Japanese Drink Powder Series — including Hojicha, Sakura and Ginger Latte concepts, traditional Amazake, Matcha Kuzuyu, Yuzu Lemon and Japanese dessert beverages.
+          </p>
+          <Link className="btn btn-primary" href={`/${locale}/opportunities/japanese-drink-powders-nittou-relay-distribution-oem`}>
+            Explore Japanese Drink Powder Opportunity →
+          </Link>
+        </section>
+      )}
+
       {related.length > 0 && (
         <section className="content-card" id="related" style={{ marginTop: 24 }} aria-labelledby="h-related">
           <h2 id="h-related">Related Japanese opportunities</h2>

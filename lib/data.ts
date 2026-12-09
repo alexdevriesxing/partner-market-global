@@ -1053,7 +1053,84 @@ export const kadoyaOpportunity: Opportunity = {
 const sonicOpp = mappedJipOpportunities.find((o) => o.slug === "sonic-friends-europe-2027");
 const otherMappedJip = mappedJipOpportunities.filter((o) => o.slug !== "sonic-friends-europe-2027");
 
+export const nittouRelayOpportunity: Opportunity = {
+  id: "nittou-relay-japanese-drink-powders",
+  slug: "japanese-drink-powders-nittou-relay-distribution-oem",
+  title: "Japanese Drink Powders — Global Distribution, Foodservice & Private Label Partners Wanted",
+  type: "Export / Import / Distribution / Private Label / OEM / Foodservice Supply / Wholesale",
+  sector: "Food & Beverage / Japanese Powdered Beverages & Tea",
+  originCountry: "Japan",
+  targetMarkets: [
+    "North America",
+    "Europe",
+    "Middle East",
+    "Asia"
+  ],
+  heroImage: "/images/opportunities/nittou-relay/nittou-relay-japanese-cafe-beverages-hero.webp",
+  cardImage: "/images/opportunities/nittou-relay/japanese-drink-powders-product-portfolio.webp",
+  summary: "Nittou Food Industry Co., Ltd. (Nittou Relay, Hiroshima, est. 1937) is seeking international importers, distributors, retail buyers, foodservice operators and private-label/OEM partners for its Japanese Drink Powder Series, including Hojicha, Sakura & Ginger Lattes, Amazake, Matcha Kuzuyu, Yuzu Lemon and Japanese dessert beverages.",
+  description: "Nittou Food Industry Co., Ltd., operating under its Nittou Relay (ニットーリレー) brand, is an established Japanese manufacturer specializing in powdered beverages, kombu-cha, seasonings and other powdered food products. Founded in Hiroshima in 1937 and incorporated in 1947, the company combines traditional Japanese ingredients and beverage concepts with convenient powder-processing expertise.\n\nThrough Japan Industrial Promotion Inc. (JIP Japan) and Partner Market Global, Nittou Relay is seeking qualified international commercial partners interested in bringing its Japanese Drink Powder portfolio to new retail, foodservice and hospitality markets across North America, Europe, the Middle East and Asia.",
+  companyBackground: "Company: Nittou Food Industry Co., Ltd. (日東食品工業株式会社)\nBrand: Nittou Relay (ニットーリレー)\nFounded: April 1937 | Incorporated: December 1947\nHeadquarters: 9-30 Hagoromo-cho, Naka-ku, Hiroshima 730-0814, Japan\nActivities: Powdered beverages, kombu-cha (Japanese kelp tea), seasonings, tea products and other powdered foods\nOfficial Website: https://nittou-relay.jp/\nIntroduction Partner: Japan Industrial Promotion Inc. (JIP Japan)",
+  productDetails: "Four-Group Portfolio:\n- Group A (Japanese Café Beverages — Private Label / OEM): Hojicha Latte, Sakura Latte, Ginger Latte (no manufacturer-branded products available; quotations depend on target price and quantity; minimum production lots apply and buyer must purchase the entire agreed production lot).\n- Group B (Traditional Japanese Drinks): Amazake, Matcha Kuzuyu (Uji matcha), Kokuto Ginger Drink (Kochi ginger & kokuto), 18-Grain Kuzuyu (18 Japanese grains & Yoshino hon-kuzu), Kombu-cha (savory Japanese kelp tea from Rishiri & Rebun islands — distinct from fermented kombucha).\n- Group C (Fruit & Japanese Dessert Beverages): Yuzu Lemon (Kochi yuzu, Setouchi lemon, Japanese seaweed salt), Drinkable Dorayaki Made with Milk, Momiji Manju Latte.\n- Group D (Complementary Japanese Tea Products): Rooibos Tea for Water Bottles, Barley Tea for Water Bottles (cold-water tea bags).",
+  marketOpportunity: "Japanese cuisine has become an established part of the international food landscape. Beyond sushi, ramen and traditional tea, Japanese-inspired café beverages offer an attractive area for product differentiation. Powdered formats can simplify storage, preparation, portioning and menu development, with reported shelf-life capabilities of up to 13 months for relevant powdered products (to be confirmed per SKU).",
+  partnerProfile: "Food and beverage importers, FMCG distributors, supermarket purchasing organizations, Japanese food wholesalers, specialty food retailers, café chains, Japanese restaurant groups, hotel and hospitality operators, foodservice distributors, beverage manufacturers, private-label product developers, OEM manufacturing partners and international trading companies.",
+  commercialModel: "Commercial quotation on request. Product-specific MOQ applies; private-label/OEM buyers must purchase the full agreed minimum production lot. Territory exclusivity is subject to negotiation and existing distribution arrangements.",
+  territoryAvailability: "Prospecting regions: North America, Europe, Middle East, and Asia. All markets remain subject to regulatory feasibility, existing distribution arrangements and manufacturer approval.",
+  investmentRequirement: "Quotation-based international export pricing depending on SKU, quantity, packaging requirements and commercial terms. Product-specific documentation and samples subject to availability and agreement.",
+  credentials: [
+    "Established Hiroshima Food Manufacturer Founded in April 1937 (Incorporated 1947)",
+    "Proprietary Powder-Processing Expertise Across Beverages, Kombu-cha & Seasonings",
+    "Distinctive Japanese Café Concepts: Hojicha, Sakura & Ginger Lattes (Private Label / OEM)",
+    "Traditional Heritage Range: Amazake, Matcha Kuzuyu, Kokuto Ginger, 18-Grain Kuzuyu & Kelp Tea",
+    "Regional Japanese Ingredients: Kochi Yuzu & Ginger, Setouchi Lemon, Uji Matcha, Rishiri/Rebun Kelp",
+    "Shelf-Life Capabilities Up to 13 Months for Relevant Powdered Products (SKU-Dependent)",
+    "Previous International Experience Reported via JIP (JFC, Thai Kobeya Shokuhin, Cosmo Trade & Service, Daiso PL)",
+    "Introduced by Japan Industrial Promotion Inc. (JIP Japan) via Partner Market Global"
+  ],
+  verificationBadges: [
+    "Lead Featured Opportunity",
+    "JIP Japan Introduced",
+    "Hiroshima Est. 1937",
+    "Japanese Drink Powders",
+    "Private Label & OEM",
+    "Foodservice & Retail"
+  ],
+  documentsAvailable: [
+    "Manufacturer Presentation (Nittou_Foods_Industry_Presentation_EN.pdf — on qualified inquiry)",
+    "SKU-Specific Product Specifications & Shelf-Life Confirmation (on qualified inquiry)",
+    "Private-Label / OEM Feasibility & Quotation Assessment (on qualified inquiry)"
+  ],
+  risks: "All commercial terms, export prices, MOQs, shelf life, ingredient classifications, allergen disclosures, halal status, and destination-market regulatory compliance (FDA, EU, BPOM, etc.) must be confirmed individually per SKU prior to commercial launch. Previous distribution references (JFC, Thai Kobeya Shokuhin, Cosmo Trade & Service, Daiso) are reported by JIP and do not imply unrestricted territory availability or third-party endorsement. Hojicha, Sakura and Ginger Lattes are offered for private-label/OEM development only (no manufacturer-branded wholesale stock).",
+  status: "Active High-Priority Opportunity — Global Partner Search",
+  featured: true,
+  isPinned: true,
+  featuredOrder: 1,
+  brand: "Nittou Relay (ニットーリレー)",
+  company: "Nittou Food Industry Co., Ltd. (日東食品工業株式会社)",
+  sourcePartner: "JIP Japan",
+  addedOn: "2026-12-09",
+  seoKeywords: [
+    "Japanese drink powders supplier",
+    "Japanese beverage powder manufacturer",
+    "Japanese beverage distributor opportunity",
+    "Japanese drink powder wholesale",
+    "Japanese beverage importer",
+    "Japanese private-label beverage manufacturer",
+    "Japanese beverage OEM supplier",
+    "Hojicha latte powder OEM",
+    "Sakura latte powder private label",
+    "Japanese ginger drink powder wholesale",
+    "Japanese amazake supplier",
+    "Yuzu beverage powder supplier",
+    "Japanese matcha kuzuyu wholesale",
+    "Japanese kombu-cha wholesale"
+  ],
+  imageAlt: "Nittou Relay Japanese café beverages including roasted hojicha latte, sakura latte, matcha, iced yuzu citrus drink and amazake",
+  exclusivity: "Subject to negotiation and existing distribution arrangements"
+};
+
 export const opportunities: Opportunity[] = [
+  nittouRelayOpportunity,
   eiwaHoldingsOpportunity,
   kadoyaOpportunity,
   celebleOpportunity,

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InquiryForm } from "@/components/InquiryForm";
 import { OpportunityProfile } from "@/components/OpportunityProfile";
+import { NittouRelayOpportunityPage } from "@/components/NittouRelayOpportunityPage";
+import { getNittouRelayLocaleContent, NITTOU_FAQS } from "@/lib/nittou-relay-i18n";
 import { StructuredData } from "@/components/StructuredData";
 import { JIPJapanBadge } from "@/components/JIPJapanBadge";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -24,10 +26,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   setRequestLocale(locale);
   const opportunity = await getOpportunity(slug);
   if (!opportunity) return {};
+  const nittouLoc = getNittouRelayLocaleContent(locale);
   const metadata = pageMetadata({
     locale,
     path: `/opportunities/${opportunity.slug}`,
-    title: opportunity.slug === "eiwa-japanese-food-ingredients-global-distribution"
+    title: opportunity.slug === "japanese-drink-powders-nittou-relay-distribution-oem"
+      ? nittouLoc.seoTitle
+      : opportunity.slug === "eiwa-japanese-food-ingredients-global-distribution"
       ? "Premium Japanese Food Ingredients & Specialty Foods — Global Distribution Partners Wanted | Eiwa Holdings"
       : opportunity.slug === "kadoya-tai-to-kome-japanese-restaurant-franchise"
       ? "Bring Authentic Japanese Tai-meshi & Karaage to Asia — Kadoya Franchise & Licensing Partners Wanted | Partner Market Global"
@@ -44,7 +49,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       : opportunity.slug === "yachiyo-mengyo-handa-somen-eu-distribution"
       ? "Yachiyo Mengyo Handa Somen EU Distribution | Partner Market Global"
       : opportunity.profile?.seoTitle || opportunity.title,
-    description: opportunity.slug === "eiwa-japanese-food-ingredients-global-distribution"
+    description: opportunity.slug === "japanese-drink-powders-nittou-relay-distribution-oem"
+      ? nittouLoc.metaDescription
+      : opportunity.slug === "eiwa-japanese-food-ingredients-global-distribution"
       ? "Discover Japan's finest food ingredients with Eiwa Holdings of Tokyo. Exploring international distribution for Japanese citrus oils, Halal dashi, onion concentrate, Tomin frozen sushi, drinkable daifuku & buckwheat groats."
       : opportunity.slug === "kadoya-tai-to-kome-japanese-restaurant-franchise"
       ? "Partner with Kadoya Co., Ltd. (Uwajima, Ehime) to introduce authentic clay-pot sea bream rice (Tai-meshi), rich golden dashi, and signature crispy karaage to Asia. Franchise & restaurant licensing opportunities across Hong Kong, Taiwan, Thailand & Southeast Asia."
@@ -59,7 +66,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       : opportunity.slug === "sonic-friends-europe-2027"
       ? "European retailers, distributors and wholesalers can enquire about the new SONIC & FRIENDS merchandise range from Japan for the 2027 Sonic retail window."
       : opportunity.profile?.metaDescription || opportunity.summary,
-    image: opportunity.profile?.images?.hero?.base
+    image: opportunity.slug === "japanese-drink-powders-nittou-relay-distribution-oem"
+      ? "/images/opportunities/nittou-relay/nittou-relay-opportunity-social-og.jpg"
+      : opportunity.profile?.images?.hero?.base
       ? `${opportunity.profile.images.hero.base}.jpg`
       : opportunity.heroImage
   });
@@ -279,7 +288,18 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
     }
   ];
 
-  const faqSchema = opportunity.slug === "eiwa-japanese-food-ingredients-global-distribution" ? {
+  const faqSchema = opportunity.slug === "japanese-drink-powders-nittou-relay-distribution-oem" ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: NITTOU_FAQS.map(faq => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer
+      }
+    }))
+  } : opportunity.slug === "eiwa-japanese-food-ingredients-global-distribution" ? {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: eiwaFaqs.map(faq => ({
@@ -354,9 +374,83 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
         .slice(0, 4)
     : [];
 
+  const isNittouRelay = opportunity.slug === "japanese-drink-powders-nittou-relay-distribution-oem";
+
+  const nittouRelaySchemas = isNittouRelay ? [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://nittou-relay.jp/#organization",
+      name: "Nittou Food Industry Co., Ltd.",
+      alternateName: [
+        "Nittou Foods Industry Co., Ltd.",
+        "Nitto Shokuhin Kogyo Co., Ltd.",
+        "日東食品工業株式会社",
+        "Nittou Relay",
+        "ニットーリレー"
+      ],
+      url: "https://nittou-relay.jp/",
+      foundingDate: "1937-04",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "9-30 Hagoromo-cho, Naka-ku",
+        addressLocality: "Hiroshima",
+        postalCode: "730-0814",
+        addressCountry: "JP"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${canonicalUrl(locale, `/opportunities/${opportunity.slug}`)}#webpage`,
+      url: canonicalUrl(locale, `/opportunities/${opportunity.slug}`),
+      name: "Japanese Drink Powders: Import & OEM Partners | Nittou Relay",
+      description: "Explore Nittou Relay's Japanese Hojicha, Sakura, Amazake and Yuzu drink powders. Global import, distribution, foodservice and private-label partners wanted.",
+      inLanguage: locale,
+      datePublished: "2026-12-09",
+      dateModified: "2026-12-09",
+      about: { "@id": "https://nittou-relay.jp/#organization" },
+      publisher: { "@id": `${site.url}/#organization` }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "@id": `${canonicalUrl(locale, `/opportunities/${opportunity.slug}`)}#portfolio`,
+      name: "Nittou Relay Japanese Drink Powder Series",
+      itemListElement: [
+        "Hojicha Latte",
+        "Sakura Latte",
+        "Ginger Latte",
+        "Amazake",
+        "Matcha Kuzuyu",
+        "Kokuto Ginger Drink",
+        "18-Grain Kuzuyu",
+        "Kombu-cha — Japanese Kelp Tea",
+        "Yuzu Lemon",
+        "Drinkable Dorayaki Made with Milk",
+        "Momiji Manju Latte",
+        "Rooibos Tea for Water Bottles",
+        "Barley Tea for Water Bottles"
+      ].map((name, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "Product",
+          name,
+          brand: { "@type": "Brand", name: "Nittou Relay" },
+          manufacturer: { "@id": "https://nittou-relay.jp/#organization" }
+        }
+      }))
+    }
+  ] : [];
+
   return (
     <>
-      <StructuredData data={[offerSchema, breadcrumbSchema, ...(webPageSchema ? [webPageSchema] : []), ...(organizationSchema ? [organizationSchema] : []), ...(faqSchema ? [faqSchema] : [])]} />
+      <StructuredData data={
+        isNittouRelay
+          ? [breadcrumbSchema, ...nittouRelaySchemas, ...(faqSchema ? [faqSchema] : [])]
+          : [offerSchema, breadcrumbSchema, ...(webPageSchema ? [webPageSchema] : []), ...(organizationSchema ? [organizationSchema] : []), ...(faqSchema ? [faqSchema] : [])]
+      } />
       <Link href={`/${locale}/opportunities`} className="breadcrumb">{t('back')}</Link>
       <section className="detail-shell">
         <article className="detail-main">
@@ -490,14 +584,20 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
                   {isJip && <JIPJapanBadge variant="detail" showLabel={true} />}
                   {opportunity.verificationBadges.map((badge) => <span className="top-badge" key={badge}>✓ {badge}</span>)}
                 </div>
-                <h1>{opportunity.slug === "eiwa-japanese-food-ingredients-global-distribution" ? "Discover Japan's Finest Food Ingredients. Bring Them to Your Market." : opportunity.slug === "kadoya-tai-to-kome-japanese-restaurant-franchise" ? "Bring Authentic Japanese Tai-meshi & Karaage to Asia — Kadoya Franchise & Licensing" : opportunity.slug === "celeble-non-alcoholic-sparkling-wine-distribution" ? "Japanese Premium 0.00% Sparkling Beverage Seeking Global Distribution Partners" : opportunity.slug === "izutsu-yatsuhashi-kyoto" ? "Izutsu Yatsuhashi — A Taste of Kyoto Since 1805" : opportunity.slug === "nippon-career-ultra-thin-meat-slicing" ? "Nippon Career Industry — Industrial Fresh Meat Slicers & Processing Systems" : opportunity.title}</h1>
+                <h1>{opportunity.slug === "japanese-drink-powders-nittou-relay-distribution-oem" ? getNittouRelayLocaleContent(locale).h1 : opportunity.slug === "eiwa-japanese-food-ingredients-global-distribution" ? "Discover Japan's Finest Food Ingredients. Bring Them to Your Market." : opportunity.slug === "kadoya-tai-to-kome-japanese-restaurant-franchise" ? "Bring Authentic Japanese Tai-meshi & Karaage to Asia — Kadoya Franchise & Licensing" : opportunity.slug === "celeble-non-alcoholic-sparkling-wine-distribution" ? "Japanese Premium 0.00% Sparkling Beverage Seeking Global Distribution Partners" : opportunity.slug === "izutsu-yatsuhashi-kyoto" ? "Izutsu Yatsuhashi — A Taste of Kyoto Since 1805" : opportunity.slug === "nippon-career-ultra-thin-meat-slicing" ? "Nippon Career Industry — Industrial Fresh Meat Slicers & Processing Systems" : opportunity.title}</h1>
                 <p>{opportunity.slug === "eiwa-japanese-food-ingredients-global-distribution" ? "Eiwa Holdings and Eiwa Bussan (Tokyo) are exploring international distribution and strategic commercial partnerships for a distinctive portfolio of food ingredients: Japanese citrus oils, Halal dashi, Dutch onion concentrate Brix 72, Tomin liquid-frozen sushi, Drinkable Daifuku, and buckwheat groats." : opportunity.slug === "kadoya-tai-to-kome-japanese-restaurant-franchise" ? "Partner with Kadoya Co., Ltd. (est. 1962, Ehime Prefecture) to introduce authentic clay-pot sea bream rice, rich golden dashi, and signature karaage to Hong Kong, Taiwan, Thailand, and key Asian dining markets." : opportunity.slug === "celeble-non-alcoholic-sparkling-wine-distribution" ? "Balance Co., Ltd. of Toyama, Japan is seeking qualified international importers, distributors and market-development partners for Celeblé, its premium 0.00% sparkling beverage range." : opportunity.slug === "izutsu-yatsuhashi-kyoto" ? "A premium Japanese confectionery opportunity for luxury hotels, high-end restaurants, premium cafés, gifting partners and distributors in the United States and Middle East." : opportunity.slug === "nippon-career-ultra-thin-meat-slicing" ? "Direct B2B partner introduction for qualified supermarket groups, meat processors, restaurant chains, and industrial food machinery distributors seeking Japan's leading ultra-thin fresh meat slicing technology." : opportunity.summary}</p>
               </div>
               <div className="quick-panel">
                 <strong>{t('interested')}</strong>
                 <p>Send a qualified inquiry to receive more information.</p>
                 <Link className="btn btn-primary full" href={`/${locale}/contact?oppTitle=${encodeURIComponent(opportunity.title)}&oppSlug=${opportunity.slug}&source=${isJip ? "JIP Japan" : "General"}`}>{t('sendInquiry')}</Link>
-                {opportunity.slug === "eiwa-japanese-food-ingredients-global-distribution" ? (
+                {opportunity.slug === "japanese-drink-powders-nittou-relay-distribution-oem" ? (
+                  <>
+                    <a className="btn btn-primary full" href="#inquire">Request a Commercial Introduction</a>
+                    <a className="btn btn-line full" href="#portfolio" style={{ marginTop: 8 }}>View 4-Group Portfolio</a>
+                    <a className="btn btn-line full" href="#inquire" style={{ marginTop: 8 }}>Request Manufacturer Presentation</a>
+                  </>
+                ) : opportunity.slug === "eiwa-japanese-food-ingredients-global-distribution" ? (
                   <>
                     <a className="btn btn-primary full" href="#inquire">Request Product Catalog &amp; Terms</a>
                     <a className="btn btn-line full" href="#eiwa-products" style={{ marginTop: 8 }}>View 6 Product Categories</a>
@@ -3995,7 +4095,9 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
               </>
             )}
 
-            {opportunity.profile ? (
+            {opportunity.slug === "japanese-drink-powders-nittou-relay-distribution-oem" ? (
+              <NittouRelayOpportunityPage locale={locale} />
+            ) : opportunity.profile ? (
               <OpportunityProfile opportunity={opportunity} locale={locale} related={related} />
             ) : (
               <>

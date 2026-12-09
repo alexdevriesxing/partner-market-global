@@ -97,12 +97,23 @@ export async function onRequestPost(context: EventContext): Promise<Response> {
   const randomHex = Math.random().toString(36).substring(2, 6).toUpperCase();
   const referenceId = `PMG-INQ-${dateStr}-${randomHex}`;
 
+  const escapeHtml = (val: unknown) =>
+    String(val ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
   // 6. Format Subject & Body
+  const isNittouRelay = oppSlug === "japanese-drink-powders-nittou-relay-distribution-oem" || body.oppId === "nittou-relay-japanese-drink-powders";
   const isSonic = oppSlug === "sonic-friends-europe-2027" || oppTitle.includes("SONIC");
   const isNippon = oppSlug === "nippon-career-ultra-thin-meat-slicing" || oppTitle.includes("Nippon Career");
   const isEiwa = oppSlug === "eiwa-japanese-food-ingredients-global-distribution" || oppTitle.includes("Eiwa");
   const isKadoya = oppSlug === "kadoya-tai-to-kome-japanese-restaurant-franchise" || oppTitle.includes("Kadoya") || oppTitle.includes("Tai to Kome");
-  const subjectPrefix = isKadoya
+  const subjectPrefix = isNittouRelay
+    ? `[NITTOU RELAY B2B HIGH PRIORITY]`
+    : isKadoya
     ? `[KADOYA FRANCHISE ${priorityRating}]`
     : isEiwa
     ? `[EIWA HOLDINGS B2B ${priorityRating}]`
@@ -174,6 +185,21 @@ export async function onRequestPost(context: EventContext): Promise<Response> {
     textBody += `- Import & Regulatory Experience: ${ed.importExperience || "N/A"}\n`;
     textBody += `- Indicative Volume Capacity: ${ed.indicativeVolume || "N/A"}\n`;
     if (ed.commercialMessage) textBody += `- Commercial Message: ${ed.commercialMessage}\n`;
+  }
+
+  if (body.nittouRelayDetails) {
+    const nrd = body.nittouRelayDetails;
+    textBody += `\nNITTOU RELAY JAPANESE DRINK POWDERS QUALIFICATION:\n`;
+    textBody += `- Opportunity ID: nittou-relay-japanese-drink-powders\n`;
+    textBody += `- Manufacturer: Nittou Relay (Nittou Food Industry Co., Ltd.)\n`;
+    textBody += `- Introduction Partner: JIP Japan | Campaign Priority: High\n`;
+    textBody += `- Requested Target Territories: ${nrd.targetTerritories || country}\n`;
+    textBody += `- Expected Launch Timeframe: ${nrd.launchTimeframe || "N/A"}\n`;
+    textBody += `- Product Interests: ${(nrd.productsOfInterest || []).join(", ") || "Full Portfolio"}\n`;
+    textBody += `- Intended Product Positioning: ${nrd.intendedPositioning || "N/A"}\n`;
+    textBody += `- Estimated Annual Volume: ${nrd.estimatedAnnualVolume || "N/A"}\n`;
+    textBody += `- Private-Label / OEM Requirements: ${nrd.privateLabelRequirements || "N/A"}\n`;
+    textBody += `- Presentation Requested: ${nrd.requestPresentation ? "Yes (subject to qualification)" : "No"}\n`;
   }
 
   if (body.kadoyaDetails) {
@@ -279,6 +305,20 @@ export async function onRequestPost(context: EventContext): Promise<Response> {
         <tr><th>Import / Regulatory Experience</th><td>${body.eiwaDetails.importExperience || "N/A"}</td></tr>
         <tr><th>Indicative Volume Capacity</th><td>${body.eiwaDetails.indicativeVolume || "N/A"}</td></tr>
         ${body.eiwaDetails.commercialMessage ? `<tr><th>Commercial Message</th><td>${body.eiwaDetails.commercialMessage}</td></tr>` : ""}
+      </table>
+      ` : ""}
+
+      ${body.nittouRelayDetails ? `
+      <div class="section-title">Nittou Relay Japanese Drink Powders Qualification</div>
+      <table>
+        <tr><th>Opportunity ID / Priority</th><td><strong>nittou-relay-japanese-drink-powders</strong> (High Priority · JIP Japan)</td></tr>
+        <tr><th>Target Territories</th><td><strong>${escapeHtml(body.nittouRelayDetails.targetTerritories || country)}</strong></td></tr>
+        <tr><th>Product Interests</th><td><strong>${escapeHtml((body.nittouRelayDetails.productsOfInterest || []).join(", ") || "Full Portfolio")}</strong></td></tr>
+        <tr><th>Intended Positioning</th><td>${escapeHtml(body.nittouRelayDetails.intendedPositioning || "N/A")}</td></tr>
+        <tr><th>Annual Volume (Est.)</th><td>${escapeHtml(body.nittouRelayDetails.estimatedAnnualVolume || "N/A")}</td></tr>
+        <tr><th>Launch Timeframe</th><td>${escapeHtml(body.nittouRelayDetails.launchTimeframe || "N/A")}</td></tr>
+        <tr><th>Private-Label / OEM</th><td>${escapeHtml(body.nittouRelayDetails.privateLabelRequirements || "N/A")}</td></tr>
+        <tr><th>Presentation Request</th><td>${body.nittouRelayDetails.requestPresentation ? "Yes (subject to qualification)" : "No"}</td></tr>
       </table>
       ` : ""}
 
